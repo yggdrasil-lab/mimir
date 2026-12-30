@@ -1,0 +1,36 @@
+extends: default
+
+configuration:
+  analytics: null
+  publishAssets: "referenced"
+  ignorePatterns:
+    - private
+    - templates
+    - .obsidian
+    - .trash
+    - 00-inbox
+    - "**/00-inbox/**"
+    - 01-areas
+    - "**/01-areas/**"
+    - 02-efforts
+    - "**/02-efforts/**"
+    - 03-journals
+    - "**/03-journals/**"
+    - people
+    - "**/people/**"
+    - 04-references/people
+    - 04-references/people/**
+    - assets/screenshots
+    - "**/assets/screenshots/**"
+    - x
+    - "**/x/**"
+    - "**/Historical/**"
+    - "**/Tasks - *"
+    - "**/Archive/**"
+    - "**/Reference/Archive/**"
+
+plugins:
+  - source: "@quartz-community/explicit-publish"
+    enabled: true
+  - source: "@quartz-community/og-image"
+    enabled: false

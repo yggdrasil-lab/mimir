@@ -1,0 +1,21 @@
+extends: default
+
+configuration:
+  analytics: null
+  ignorePatterns:
+    - private
+    - templates
+    - .obsidian
+    - .trash
+    - "**/Historical/**"
+    - "**/Tasks - *"
+    - "**/Archive/**"
+    - "**/Reference/Archive/**"
+    - x
+    - "**/x/**"
+
+plugins:
+  - source: "@quartz-community/explicit-publish"
+    enabled: false
+  - source: "@quartz-community/og-image"
+    enabled: false

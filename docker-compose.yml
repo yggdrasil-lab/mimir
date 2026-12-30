@@ -45,8 +45,10 @@ services:
         - "homepage.href=https://docs.${DOMAIN_NAME}"
         - "homepage.description=Infrastructure & Service Documentation"
     volumes:
-      - ${OBSIDIAN_VAULT_PATH}/second-brain/Areas/90-Infrastructure:/usr/src/app/content:ro
+      - ${OBSIDIAN_VAULT_PATH}/second-brain/04-references/systems:/usr/src/app/content/04-references/systems:ro
+      - ${OBSIDIAN_VAULT_PATH}/second-brain/assets/screenshots:/usr/src/app/content/assets/screenshots:ro
     environment:
+      - QUARTZ_MODE=docs
       - DOMAIN_NAME=${DOMAIN_NAME}
       - BASE_URL=docs.${DOMAIN_NAME}
       - PAGE_TITLE=Mimir | Docs
@@ -68,7 +70,7 @@ services:
           - node.role == manager
       resources:
         limits:
-          memory: 512M
+          memory: 768M
         reservations:
           memory: 256M
       restart_policy:
@@ -85,8 +87,10 @@ services:
         - "homepage.href=https://wiki.${DOMAIN_NAME}"
         - "homepage.description=Public Knowledge Base & Reference Wiki"
     volumes:
-      - ${OBSIDIAN_VAULT_PATH}/second-brain/References:/usr/src/app/content:ro
+      - ${OBSIDIAN_VAULT_PATH}/second-brain/04-references:/usr/src/app/content/04-references:ro
+      - ${OBSIDIAN_VAULT_PATH}/second-brain/assets:/usr/src/app/content/assets:ro
     environment:
+      - QUARTZ_MODE=wiki
       - DOMAIN_NAME=${DOMAIN_NAME}
       - BASE_URL=wiki.${DOMAIN_NAME}
       - PAGE_TITLE=Mimir | Wiki
