@@ -66,8 +66,17 @@ def _create_fixture_vault(root: Path) -> Path:
         sb / "04-references/systems/index.md",
         "---\ntitle: Docs Home\n---\n\n![Shot](../../../assets/screenshots/Iris/desktop/01-test.png)\n",
     )
+    _write_text(
+        sb / "04-references/systems/Iris/Historical/old-note.md",
+        "---\ntitle: Old Historical Note\n---\n\nLegacy historical content.\n",
+    )
+    _write_text(
+        sb / "04-references/systems/Gaia/Tasks - Old.md",
+        "---\ntitle: Old Tasks Note\n---\n\nLegacy tasks checklist.\n",
+    )
     _write_bytes(sb / "assets/public-diagram.png", TINY_PNG)
     _write_bytes(sb / "assets/private-receipt.png", TINY_PNG)
+    _write_bytes(sb / "assets/orphan-unreferenced.png", TINY_PNG)
     _write_bytes(sb / "assets/screenshots/Iris/desktop/01-test.png", TINY_PNG)
     return sb
 
@@ -161,7 +170,14 @@ class TestMimirQuartz5Privacy(unittest.TestCase):
         self.assertIn("index.html", res.files)
         self.assertTrue(_has_filename(res.files, "Public-Note.html"), f"missing Public-Note.html: {sorted(res.files)}")
         self.assertTrue(_has_filename(res.files, "public-diagram.png"), f"missing public-diagram.png: {sorted(res.files)}")
-        for forbidden in ("Private-Draft", "Unmarked-Note", "Alex-Tan", "private-receipt.png", "assets/screenshots"):
+        for forbidden in (
+            "Private-Draft",
+            "Unmarked-Note",
+            "Alex-Tan",
+            "private-receipt.png",
+            "orphan-unreferenced.png",
+            "assets/screenshots",
+        ):
             self.assertFalse(_has_path_fragment(res.files, forbidden), f"LEAKED {forbidden} in {sorted(res.files)}")
         index_html = (out_dir / "index.html").read_text(encoding="utf-8")
         self.assertNotIn("plausible", index_html.lower())
@@ -177,6 +193,8 @@ class TestMimirQuartz5Privacy(unittest.TestCase):
         )
         index_html = (out_dir / "index.html").read_text(encoding="utf-8")
         self.assertIn("assets/screenshots/iris/desktop/01-test.png", index_html.lower())
+        for forbidden in ("old-note", "historical", "tasks-"):
+            self.assertFalse(_has_path_fragment(res.files, forbidden), f"LEAKED {forbidden} in {sorted(res.files)}")
         self.assertNotIn("plausible", index_html.lower())
 
 

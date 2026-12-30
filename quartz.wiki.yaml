@@ -24,6 +24,8 @@ configuration:
     - "**/assets/screenshots/**"
     - x
     - "**/x/**"
+    - "**/Historical/**"
+    - "**/Tasks - *"
     - "**/Archive/**"
     - "**/Reference/Archive/**"
 
